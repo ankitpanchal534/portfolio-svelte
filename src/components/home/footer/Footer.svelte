@@ -60,7 +60,7 @@
       class="w-24 h-0.5 bg-gradient-to-r from-transparent via-pink-200 to-transparent my-4"
     ></div>
     <p class="text-rose-600/80 text-sm font-light tracking-wider">
-      ankitpanchal.in © 2024 All Rights Reserved
+      ankit-panchal.vercel.app © 2024 All Rights Reserved
     </p>
   </div>
 </footer>

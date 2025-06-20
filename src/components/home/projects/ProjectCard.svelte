@@ -36,7 +36,7 @@
           height="450"
         ></iframe> -->
       <img
-        src={"https://ankitpanchal.in/projects/" + project.thumbnail}
+        src={"https://ankit-panchal.vercel.app/projects/" + project.thumbnail}
         alt="Project Preview"
         class={!isEven ? "img1" : "img2"}
       />
