@@ -172,7 +172,7 @@ export const PROFILE = {
 		'Ankit Kumar is a Software Engineer II at Deloitte and certified in Anthropic Claude, Oracle Agentic AI, Databricks Generative AI, and Hugging Face AI Agents, building enterprise React/TypeScript Microfrontends and Agentic AI workflows.',
 	currentRole: 'Software Engineer II',
 	currentOrganization: 'Deloitte',
-	location: 'India · Open to Relocation',
+	location: 'India',
 	email: 'ankitpanchal534@gmail.com',
 	cvUrl: 'https://drive.google.com/file/d/10dcUzwyYxb7yD5oPXVnPKAADKuphdFMj/view?usp=sharing',
 	githubUrl: 'https://github.com/ankitpanchal534',

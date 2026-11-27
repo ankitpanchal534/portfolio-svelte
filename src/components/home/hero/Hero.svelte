@@ -42,20 +42,26 @@
 			>
 				Claude Certified Associate
 			</span>
-			<span class="text-slate-500 px-1">{PROFILE.location}</span>
+				<span class="text-slate-500 px-1">{PROFILE.location}</span>
+
 		</div>
 
 		<div class="space-y-3">
 			<h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-slate-950 leading-tight">
-				{PROFILE.name}
+				{PROFILE.name} 
+				
 			</h1>
+			
 			<p class="text-lg sm:text-xl font-medium text-slate-800 leading-snug">
 				Software Engineer <span class="text-slate-400 font-normal">|</span>
-				<span class="text-teal-700">Agentic AI Engineer</span>
+				<span class="text-teal-700">Agentic AI Engineer</span> 
+			
 			</p>
 			<p class="max-w-2xl text-sm sm:text-base text-slate-600 leading-relaxed">
 				{PROFILE.supportingLine}
+				
 			</p>
+			
 		</div>
 
 		<div class="flex flex-wrap items-center gap-2.5 pt-1">
