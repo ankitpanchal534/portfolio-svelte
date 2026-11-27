@@ -1,17 +1,17 @@
 <script lang="ts">
-  import "../app.css";
-  import Footer from "../components/home/footer/Footer.svelte";
-  import Header from "../components/home/header/Header.svelte";
+	import '@fontsource/fira-mono/400.css';
+	import '@fontsource/fira-mono/500.css';
+	import '../app.css';
+	import Footer from '../components/home/footer/Footer.svelte';
+	import Header from '../components/home/header/Header.svelte';
+
+	let { children } = $props();
 </script>
 
-<section>
-  <nav class="sticky top-6 z-50">
-    <Header />
-  </nav>
-  <main class="-mt-14">
-    <slot />
-  </main>
-  <footer>
-    <Footer />
-  </footer>
-</section>
+<div class="page-backdrop min-h-screen flex flex-col text-slate-900">
+	<Header />
+	<main class="flex-1">
+		{@render children()}
+	</main>
+	<Footer />
+</div>

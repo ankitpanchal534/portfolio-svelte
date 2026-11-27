@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Claude Certified Associate - Foundations",
+    "issuer": "Anthropic",
+    "issueDate": "2026-11-20",
+    "expiryDate": "2027-11-20",
+    "credentialId": "7be80aff-7e7f-4a2f-a26e-11e5713794ee",
+    "credentialUrl": "https://www.credly.com/badges/7be80aff-7e7f-4a2f-a26e-11e5713794ee",
+    "status": "earned",
+    "badgeAsset": "https://images.credly.com/images/a6387cbd-5ac1-4894-833a-da2cbc28587e/blob",
+    "description": "Validated ability to apply Claude to business workflows, evaluate and refine outputs, select appropriate models/products, and apply Responsible AI practices.",
+    "skills": [
+      "Claude Projects",
+      "Knowledge Management",
+      "Model Selection",
+      "Output Evaluation",
+      "Prompt Engineering",
+      "Responsible AI",
+      "Troubleshooting",
+      "Workflow Integration"
+    ]
+  },
+  {
+    "name": "Industry Proficiency Foundation: Energy, Resources & Industrials",
+    "issuer": "Deloitte Certified US",
+    "issueDate": "2026-01-21",
+    "credentialId": "25848476-98c4-4ea5-bef9-1fa6e3bd58fc",
+    "credentialUrl": "https://www.credly.com/badges/25848476-98c4-4ea5-bef9-1fa6e3bd58fc",
+    "status": "earned",
+    "badgeAsset": "https://images.credly.com/images/170b7031-4404-49cc-861c-3a3b29ae0fd4/tempfile20250529-67-3fzjg2.png",
+    "description": "Demonstrated working knowledge of Energy, Resources & Industrials sector fundamentals, business metrics, competitive landscape, and industry technology.",
+    "skills": [
+      "Energy, Resources & Industrials Awareness",
+      "Business Metrics",
+      "Capital Structures",
+      "Competitive Analysis",
+      "Market Analysis",
+      "Technology Awareness",
+      "Trend Analysis"
+    ]
+  }
+]

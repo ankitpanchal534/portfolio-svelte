@@ -1,0 +1,204 @@
+[
+    {
+        "badge_name": "AI Agents Fundamentals",
+        "badge_description": "Earners of the badge passed the Fundamentals of the Databricks Generative AI accreditation with a score of 70% or higher.\n\nEARNING CRITERIA:\nSuccessful completion of Generative AI Fundamentals",
+        "issuer_name": "Hugging Face",
+        "issued_at_date": "2026-11-26",
+        "expires_at_date": null,
+        "badge_url": "https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/ankitpanchal/2026-11-27.png",
+        "issued_at": "2026-11-26T00:00:00.000Z",
+        "expires_at": null,
+        "image_url": "https://huggingface.co/datasets/agents-course/certificates/resolve/main/certificates/ankitpanchal/2026-11-27.png"
+    },
+    {
+        "badge_name": "Academy Accreditation - Generative AI Fundamentals",
+        "badge_description": "Earners of the badge passed the Fundamentals of the Databricks Generative AI accreditation with a score of 70% or higher.\n\nEARNING CRITERIA:\nSuccessful completion of Generative AI Fundamentals",
+        "issuer_name": "Databricks Academy",
+        "issued_at_date": "2026-11-26",
+        "expires_at_date": null,
+        "badge_url": "https://www.credential.net/b826ed3d-86ad-4081-80f0-ca4d9a3b813d",
+        "badge_id": "https://www.credential.net/b826ed3d-86ad-4081-80f0-ca4d9a3b813d",
+        "issued_at": "2026-11-26T00:00:00.000Z",
+        "expires_at": null,
+        "badge_version": "3.0",
+        "verification_status": {
+            "verified": true
+        },
+        "image_url": "https://images.credly.com/images/443f350c-5662-40a2-b99a-6cc1068179ce/medium_cached_image_20261126-32-wmj8il.png"
+    },
+    {
+        "type": "EmulatedBadge",
+        "badge_name": "Oracle Fusion AI Agent Studio Certified Foundations Associate - Rel 1",
+        "badge_description": "The Oracle Fusion AI Agent Studio Foundations Associate certification is designed for Fusion Functional Technical Leads and Consultants who wish to validate their expertise in using Oracle AI Agent Studio for Fusion Applications to configure and customize Fusion AI Agents. Individuals holding this certification possess foundational skills in identifying and describing the core capabilities of Oracle AI Agent Studio for Fusion Applications, evaluating, testing, monitoring and configuring, customizing and deploying out-of-the-box AI Agents. Achieving this certification validates that an individual has demonstrated that they have the foundational knowledge and skills to effectively use Oracle Fusion AI Agent Studio.",
+        "issuer_name": "Oracle",
+        "issued_at_date": "2026-11-17",
+        "expires_at_date": null,
+        "badge_url": "https://catalog-education.oracle.com/pls/certview/sharebadge?id=7F7D8AB0B82C5F4C42EFB8CD8589F88A3E185AFFF1324DFE8B3188D71DA0135A",
+        "badge_id": "https://catalog-education.oracle.com/pls/certview/sharebadge?id=7F7D8AB0B82C5F4C42EFB8CD8589F88A3E185AFFF1324DFE8B3188D71DA0135A",
+        "skills": [
+            {
+                "name": "AI Agents",
+                "pearson_ontology_id": "FS009859"
+            },
+            {
+                "name": "Artificial Intelligence (AI)",
+                "pearson_ontology_id": "FS000456"
+            },
+            {
+                "name": "Authentication",
+                "pearson_ontology_id": "FS009789"
+            },
+            {
+                "name": "Personalization",
+                "pearson_ontology_id": "FS005526"
+            },
+            {
+                "name": "Security",
+                "pearson_ontology_id": "FS006611"
+            },
+            {
+                "name": "Smolagents",
+                "pearson_ontology_id": "FS010353"
+            }
+        ],
+        "tags": [
+            {
+                "name": "Understanding the Core Capabilities of Oracle AI Agent Studio for Fusion Applications"
+            },
+            {
+                "name": "Evaluating and Testing Agents"
+            },
+            {
+                "name": "Monitoring Agents"
+            },
+            {
+                "name": "Configuring and Deploying Agents"
+            },
+            {
+                "name": "Customizing Out of the Box (OOTB) Agents"
+            },
+            {
+                "name": "Implementing Security"
+            }
+        ],
+        "recipient_name": "Ankit Kumar",
+        "ai_influence": {
+            "ai_influenced": true
+        },
+        "image_url": "https://images.credly.com/images/29ad49c2-48a6-476f-9a99-2fa3f76eda8f/OFAASOFA_cached_image_20261117-35-t57saz.png"
+    },
+    {
+        "type": "EmulatedBadge",
+        "badge_name": "Oracle Fusion AI Agent Studio Certified Foundations Associate - Rel 26-2",
+        "badge_description": "The Oracle Fusion AI Agent Studio Foundations Associate certification is designed for Fusion functional/technical leads, consultants, business users, and entry-level agent builders who wish to validate their knowledge of Oracle AI Agent Studio for Fusion Applications. Individuals holding this certification possess foundational knowledge and skills in identifying the core capabilities of Oracle AI Agent Studio for Fusion Applications; explaining the components and tools of AI Agents, Workflow Agents, and Agentic Applications; and comparing the Pro-code and No-code AI Agent creation approaches and the use of of prebuilt templates. This certification also validates that an individual is capable of describing governance, security, and human control; and explaining cross-pillar business use cases and the impact of AI Agents and Agentic Applications.",
+        "issuer_name": "Oracle",
+        "issued_at_date": "2026-11-16",
+        "expires_at_date": null,
+        "badge_url": "https://catalog-education.oracle.com/pls/certview/sharebadge?id=43F026D7352BBA02E4725DE3C95AF74950DAA2326E640D3E003643D6E6EDF1A5",
+        "badge_id": "https://catalog-education.oracle.com/pls/certview/sharebadge?id=43F026D7352BBA02E4725DE3C95AF74950DAA2326E640D3E003643D6E6EDF1A5",
+        "credly_record_id": "08eb4d98-6489-4e29-9813-fc2766d4436e",
+        "refreshed_at": "2026-11-17T07:01:49.168Z",
+        "skills": [
+            {
+                "name": "AI Agents"
+            },
+            {
+                "name": "Artificial Intelligence (AI)"
+            },
+            {
+                "name": "Business Analysis"
+            },
+            {
+                "name": "Business Case"
+            },
+            {
+                "name": "Business Case Analysis"
+            },
+            {
+                "name": "Governance"
+            }
+        ],
+        "tags": [
+            {
+                "name": "Identifying the core capabilities of Oracle AI Agent Studio for Fusion Applications"
+            },
+            {
+                "name": "Explaining the components and tools of AI Agents, Workflow Agents, and Agentic Applications"
+            },
+            {
+                "name": "Comparing AI Agent creation approaches and outlining prebuilt template use"
+            },
+            {
+                "name": "Describing governance, security, and human control"
+            },
+            {
+                "name": "Explaining cross-pillar business use cases and their impact"
+            }
+        ],
+        "recipient_name": "Ankit Kumar",
+        "ai_influence": {
+            "ai_influenced": true
+        },
+        "verification_status": {
+            "verified": true
+        },
+        "image_url": "https://images.credly.com/images/93e1d6c1-598b-4e0c-a4a5-eae58ac889a1/OFAASFA_cached_image_20261117-30-t7ob3r.png"
+    },
+    {
+        "type": "EmulatedBadge",
+        "badge_name": "Agentic AI Certified Foundations Associate",
+        "badge_description": "A practical, build-it-yourself introduction to AI agents. The earner understands what an agent really is having built one from scratch, used LangChain, the OpenAI Agents SDK, a real MCP server, and seen where agents run in production using OCI Enterprise AI Agents service and Agentic AI features in the Oracle AI Database. The teaching is from first principles: the why, not just the how.",
+        "issuer_name": "Oracle",
+        "issued_at_date": "2026-11-13",
+        "expires_at_date": "2028-11-13",
+        "badge_url": "https://catalog-education.oracle.com/ords/certview/sharebadge_m?id=B68F3E9068878DDE39156ED34CC2E12101A90C23D08F28C80CB7A1F2A9BDB15A",
+        "badge_id": "https://catalog-education.oracle.com/ords/certview/sharebadge_m?id=B68F3E9068878DDE39156ED34CC2E12101A90C23D08F28C80CB7A1F2A9BDB15A",
+        "credly_record_id": "6c3d4626-e9d3-4f5b-82cb-9748a9b0db91",
+        "refreshed_at": "2026-11-26T18:47:25.623Z",
+        "skills": [
+            {
+                "name": "AI Agents"
+            },
+            {
+                "name": "Artificial Intelligence (AI)"
+            },
+            {
+                "name": "Langchain"
+            },
+            {
+                "name": "OpenAI API"
+            },
+            {
+                "name": "Operational Intelligence (OI)"
+            },
+            {
+                "name": "Oracle Database (Oracle)"
+            }
+        ],
+        "tags": [
+            {
+                "name": "Understand core AI agent concepts"
+            },
+            {
+                "name": "Build agents using LangChain"
+            },
+            {
+                "name": "Apply Model Context Protocol concepts"
+            },
+            {
+                "name": "Use OpenAI agent development capabilities"
+            },
+            {
+                "name": "Use OCI Enterprise AI Agents"
+            },
+            {
+                "name": "Apply Oracle AI Database capabilities for agentic AI"
+            }
+        ],
+        "recipient_name": "Ankit Kumar",
+        "ai_influence": {
+            "ai_influenced": true
+        },
+        "image_url": "https://images.credly.com/images/85297c47-52ae-47ee-b030-c9c29796281b/AAI26OFA_cached_image_20261126-31-ceds18.png"
+    }
+]
