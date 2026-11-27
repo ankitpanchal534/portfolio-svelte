@@ -64,6 +64,7 @@ export type CertificationStatus = 'earned' | 'course' | 'learning-path' | 'in-pr
 export interface CertificationItem {
 	name: string;
 	issuer: string;
+	highlight?: boolean;
 	issueDate?: string;
 	expiryDate?: string;
 	credentialId?: string;
@@ -85,6 +86,7 @@ interface RootCertificationRaw {
 	badge_name: string;
 	badge_description?: string;
 	issuer_name: string;
+	highlight?: boolean;
 	issued_at_date?: string | null;
 	expires_at_date?: string | null;
 	badge_url?: string | null;
@@ -143,6 +145,7 @@ function normalizeRootCertifications(items: RootCertificationRaw[]): Certificati
 		return {
 			name: item.badge_name,
 			issuer: item.issuer_name,
+			highlight: item.highlight ?? false,
 			issueDate: item.issued_at_date ?? undefined,
 			expiryDate: item.expires_at_date ?? undefined,
 			credentialId: item.badge_id ?? undefined,
@@ -169,7 +172,7 @@ export const PROFILE = {
 		'Ankit Kumar is a Software Engineer II at Deloitte and certified in Anthropic Claude, Oracle Agentic AI, Databricks Generative AI, and Hugging Face AI Agents, building enterprise React/TypeScript Microfrontends and Agentic AI workflows.',
 	currentRole: 'Software Engineer II',
 	currentOrganization: 'Deloitte',
-	location: 'India · Open to Worldwide Relocation',
+	location: 'India · Open to Relocation',
 	email: 'ankitpanchal534@gmail.com',
 	cvUrl: 'https://drive.google.com/file/d/10dcUzwyYxb7yD5oPXVnPKAADKuphdFMj/view?usp=sharing',
 	githubUrl: 'https://github.com/ankitpanchal534',

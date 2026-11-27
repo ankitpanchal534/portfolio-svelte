@@ -3,63 +3,68 @@
 	import { ArrowUpRight, Minus, Plus } from 'lucide-svelte';
 	import type { ProjectItem } from '$lib/data/portfolio';
 
-	let {
-		project,
-		forceExpanded = false
-	}: { project: ProjectItem; forceExpanded?: boolean } = $props();
+	let { project }: { project: ProjectItem } = $props();
 
-	let localExpanded = $state(false);
-
-	$effect(() => {
-		localExpanded = forceExpanded;
-	});
-
-	function toggle() {
-		localExpanded = !localExpanded;
-	}
+	let expanded = $state(false);
 </script>
 
-<article
-	class="rounded-xl border border-slate-200/90 bg-white transition-colors hover:border-teal-300"
->
-	<div class="flex items-center justify-between gap-2 px-3.5 py-2.5">
+<article class="transition-colors hover:bg-slate-50/70">
+	<div class="flex items-center justify-between gap-3 px-3.5 py-2.5 sm:px-4">
 		<button
 			type="button"
-			onclick={toggle}
-			aria-expanded={localExpanded}
-			class="min-w-0 flex-1 flex items-center gap-2 text-left cursor-pointer group"
+			onclick={() => (expanded = !expanded)}
+			aria-expanded={expanded}
+			class="min-w-0 flex-1 flex items-center gap-2.5 text-left cursor-pointer group"
 		>
 			<span
 				class="shrink-0 rounded bg-teal-50 border border-teal-100 px-1.5 py-0.5 text-[10px] font-mono-meta text-teal-800"
 			>
 				{project.category}
 			</span>
-			<h3
-				class="truncate text-sm font-semibold text-slate-900 group-hover:text-teal-800 transition-colors"
+
+			<h4
+				class="shrink-0 text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-teal-800 transition-colors"
 			>
 				{project.title}
-			</h3>
+			</h4>
+
+			{#if !expanded}
+				<span class="hidden sm:inline truncate text-xs text-slate-500">
+					— {project.summary}
+				</span>
+			{/if}
 		</button>
 
-		<div class="flex items-center gap-1 shrink-0">
+		<div class="flex items-center gap-1.5 shrink-0">
+			{#if !expanded}
+				<div class="hidden md:flex items-center gap-1 mr-1">
+					{#each project.tags.slice(0, 2) as tag}
+						<span class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono-meta text-slate-600">
+							{tag}
+						</span>
+					{/each}
+				</div>
+			{/if}
+
 			<a
 				href={project.url}
 				target="_blank"
 				rel="noopener noreferrer"
 				aria-label={project.linkLabel ?? `Visit ${project.title}`}
-				class="inline-flex items-center justify-center rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-teal-700 transition-colors"
+				class="inline-flex items-center gap-0.5 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-medium text-slate-700 hover:border-teal-300 hover:text-teal-800 transition-colors"
 			>
-				<ArrowUpRight class="w-3.5 h-3.5" aria-hidden="true" />
+				<span class="hidden sm:inline">Live</span>
+				<ArrowUpRight class="w-3 h-3" aria-hidden="true" />
 			</a>
 
 			<button
 				type="button"
-				onclick={toggle}
-				aria-expanded={localExpanded}
-				aria-label={localExpanded ? `Collapse ${project.title}` : `Expand ${project.title}`}
-				class="inline-flex items-center justify-center rounded-md border border-slate-200 bg-slate-50 p-1 text-slate-700 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 transition-colors cursor-pointer"
+				onclick={() => (expanded = !expanded)}
+				aria-expanded={expanded}
+				aria-label={expanded ? `Collapse ${project.title}` : `Expand ${project.title}`}
+				class="inline-flex items-center justify-center rounded-md border border-slate-200 bg-slate-50 p-1 text-slate-600 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 transition-colors cursor-pointer"
 			>
-				{#if localExpanded}
+				{#if expanded}
 					<Minus class="w-3.5 h-3.5" aria-hidden="true" />
 				{:else}
 					<Plus class="w-3.5 h-3.5" aria-hidden="true" />
@@ -68,15 +73,12 @@
 		</div>
 	</div>
 
-	{#if localExpanded}
+	{#if expanded}
 		<div
-			transition:slide={{ duration: 150 }}
-			class="px-3.5 pb-3.5 pt-2.5 border-t border-slate-100 space-y-2.5"
+			transition:slide={{ duration: 140 }}
+			class="px-3.5 pb-2.5 pt-1 sm:px-4 space-y-1.5"
 		>
-			<p class="text-xs text-slate-600 leading-relaxed">
-				{project.summary}
-			</p>
-
+			<p class="text-xs text-slate-600 leading-relaxed">{project.summary}</p>
 			<div class="flex flex-wrap items-center justify-between gap-2">
 				<div class="flex flex-wrap gap-1">
 					{#each project.tags as tag}
@@ -85,16 +87,9 @@
 						</span>
 					{/each}
 				</div>
-
-				<a
-					href={project.url}
-					target="_blank"
-					rel="noopener noreferrer"
-					class="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900"
-				>
-					<span>{project.linkLabel ?? 'Open'}</span>
-					<ArrowUpRight class="w-3 h-3" aria-hidden="true" />
-				</a>
+				{#if project.date}
+					<span class="text-[10px] font-mono-meta text-slate-400">{project.date}</span>
+				{/if}
 			</div>
 		</div>
 	{/if}

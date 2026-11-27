@@ -83,7 +83,7 @@ export const GET: RequestHandler = () => {
 			canonical: `${SITE_URL}/resume.json`,
 			targetRoles: PROFILE.targetDirection,
 			cvUrl: PROFILE.cvUrl,
-			relocation: 'Open to Worldwide Relocation'
+			relocation: 'Open to Relocation'
 		}
 	};
 
