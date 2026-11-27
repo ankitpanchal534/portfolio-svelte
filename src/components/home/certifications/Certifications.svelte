@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { slide } from 'svelte/transition';
-	import { Award, ExternalLink, Minus, Plus } from 'lucide-svelte';
+	import { Award, ExternalLink, Minus, Plus, ShieldCheck } from 'lucide-svelte';
 	import { CERTIFICATIONS, PROFILE } from '$lib/data/portfolio';
 
 	let expandedIds = $state<Record<string, boolean>>({});
@@ -17,6 +17,21 @@
 	function toggleAll() {
 		expandAll = !expandAll;
 		expandedIds = {};
+	}
+
+	function formatMonthYear(dateStr?: string): string {
+		if (!dateStr) return '';
+		const parsed = new Date(`${dateStr}T00:00:00Z`);
+		if (Number.isNaN(parsed.getTime())) return dateStr;
+		return parsed.toLocaleDateString('en-US', {
+			month: 'short',
+			year: 'numeric',
+			timeZone: 'UTC'
+		});
+	}
+
+	function isSquareBadge(url?: string): boolean {
+		return Boolean(url && url.includes('images.credly.com'));
 	}
 </script>
 
@@ -55,55 +70,79 @@
 		</div>
 	</div>
 
-	<div class="grid gap-2.5 sm:grid-cols-2 items-start">
-		{#each CERTIFICATIONS as cert}
+	<div class="rounded-2xl border border-slate-200/90 bg-white divide-y divide-slate-100 shadow-xs overflow-hidden">
+		{#each CERTIFICATIONS as cert, index}
 			{@const key = cert.credentialId ?? `${cert.issuer}-${cert.name}`}
 			{@const open = isOpen(key)}
-			<article
-				class="rounded-xl border border-slate-200/90 bg-white transition-colors hover:border-teal-300"
-			>
-				<div class="flex items-start justify-between gap-2.5 p-3">
-					<div class="flex items-start gap-2.5 min-w-0 flex-1">
-						{#if cert.badgeAsset}
-							<img
-								src={cert.badgeAsset}
-								alt={`${cert.name} badge`}
-								width="36"
-								height="36"
-								loading="lazy"
-								class="w-9 h-9 rounded-lg object-contain border border-slate-100 bg-slate-50 p-0.5 shrink-0"
-							/>
-						{:else}
-							<div
-								class="w-9 h-9 rounded-lg border border-slate-100 bg-slate-50 flex items-center justify-center shrink-0"
-							>
-								<Award class="w-4 h-4 text-teal-700" aria-hidden="true" />
-							</div>
-						{/if}
+			{@const squareBadge = isSquareBadge(cert.badgeAsset)}
+			<article class="transition-colors hover:bg-slate-50/70">
+				<div class="flex items-center justify-between gap-3 px-4 py-3 sm:px-5 sm:py-3.5">
+					<button
+						type="button"
+						onclick={() => toggleOne(key)}
+						aria-expanded={open}
+						class="flex items-center gap-3.5 min-w-0 flex-1 text-left cursor-pointer group"
+					>
+						<div
+							class="w-10 h-10 rounded-xl border border-slate-200/80 bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-2xs"
+						>
+							{#if squareBadge && cert.badgeAsset}
+								<img
+									src={cert.badgeAsset}
+									alt={`${cert.name} badge`}
+									width="36"
+									height="36"
+									loading="lazy"
+									class="w-8 h-8 object-contain"
+								/>
+							{:else}
+								<Award class="w-5 h-5 text-teal-700" aria-hidden="true" />
+							{/if}
+						</div>
 
 						<div class="min-w-0 flex-1">
-							<div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono-meta">
-								<span class="font-medium text-teal-700">{cert.issuer}</span>
-								{#if cert.issueDate}
-									<span class="text-slate-400">· {cert.issueDate}</span>
+							<div class="flex flex-wrap items-center gap-2">
+								<h3
+									class="text-xs sm:text-sm font-semibold text-slate-900 group-hover:text-teal-800 transition-colors leading-snug"
+								>
+									{cert.name}
+								</h3>
+								{#if index === 0}
+									<span
+										class="hidden sm:inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 text-[10px] font-mono-meta text-teal-800"
+									>
+										<ShieldCheck class="w-3 h-3" aria-hidden="true" />
+										Proctored
+									</span>
 								{/if}
 							</div>
-							<h3 class="mt-0.5 text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
-								{cert.name}
-							</h3>
-						</div>
-					</div>
 
-					<div class="flex items-center gap-1 shrink-0">
+							<div class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-mono-meta text-slate-500">
+								<span class="font-medium text-teal-700">{cert.issuer}</span>
+								{#if cert.issueDate}
+									<span>· {formatMonthYear(cert.issueDate)}</span>
+								{/if}
+								{#if cert.expiryDate}
+									<span class="hidden sm:inline">· Exp {formatMonthYear(cert.expiryDate)}</span>
+								{/if}
+								{#if cert.skills && cert.skills.length > 0}
+									<span class="hidden md:inline text-slate-400">· {cert.skills.length} skills</span>
+								{/if}
+							</div>
+						</div>
+					</button>
+
+					<div class="flex items-center gap-1.5 shrink-0">
 						{#if cert.credentialUrl}
 							<a
 								href={cert.credentialUrl}
 								target="_blank"
 								rel="noopener noreferrer"
 								aria-label={`Verify ${cert.name}`}
-								class="inline-flex items-center justify-center rounded-md p-1.5 text-slate-500 hover:bg-slate-100 hover:text-teal-700 transition-colors"
+								class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-medium text-slate-700 hover:border-teal-300 hover:text-teal-800 transition-colors"
 							>
-								<ExternalLink class="w-3.5 h-3.5" aria-hidden="true" />
+								<span class="hidden sm:inline">Verify</span>
+								<ExternalLink class="w-3 h-3" aria-hidden="true" />
 							</a>
 						{/if}
 
@@ -112,7 +151,7 @@
 							onclick={() => toggleOne(key)}
 							aria-expanded={open}
 							aria-label={open ? `Collapse ${cert.name}` : `Expand ${cert.name}`}
-							class="inline-flex items-center justify-center rounded-md border border-slate-200 bg-slate-50 p-1 text-slate-700 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 transition-colors cursor-pointer"
+							class="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-1.5 text-slate-700 hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 transition-colors cursor-pointer"
 						>
 							{#if open}
 								<Minus class="w-3.5 h-3.5" aria-hidden="true" />
@@ -126,49 +165,24 @@
 				{#if open}
 					<div
 						transition:slide={{ duration: 150 }}
-						class="px-3 pb-3 pt-2.5 border-t border-slate-100 space-y-2"
+						class="px-4 pb-4 pt-1 sm:px-5 sm:pl-[4.75rem] space-y-2.5"
 					>
 						{#if cert.description}
-							<p class="text-xs text-slate-600 leading-relaxed whitespace-pre-line">
+							<p class="text-xs sm:text-[13px] text-slate-600 leading-relaxed whitespace-pre-line">
 								{cert.description}
 							</p>
 						{/if}
 
-						{#if cert.expiryDate || cert.verified === false}
-							<div class="flex flex-wrap gap-2 text-[11px] font-mono-meta text-slate-500">
-								{#if cert.expiryDate}
-									<span>Expires: {cert.expiryDate}</span>
-								{/if}
-								{#if cert.verified === false}
-									<span class="text-amber-700">Verification status: pending external sync</span>
-								{/if}
-							</div>
-						{/if}
-
 						{#if cert.skills && cert.skills.length > 0}
-							<ul class="flex flex-wrap gap-1">
+							<ul class="flex flex-wrap gap-1.5">
 								{#each cert.skills as skill}
 									<li
-										class="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-mono-meta text-slate-700"
+										class="rounded-md border border-slate-200/70 bg-slate-50 px-2 py-0.5 text-[11px] font-mono-meta text-slate-700"
 									>
 										{skill}
 									</li>
 								{/each}
 							</ul>
-						{/if}
-
-						{#if cert.credentialUrl}
-							<div>
-								<a
-									href={cert.credentialUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-									class="inline-flex items-center gap-1 text-xs font-semibold text-teal-700 hover:text-teal-900"
-								>
-									View credential
-									<ExternalLink class="w-3 h-3" aria-hidden="true" />
-								</a>
-							</div>
 						{/if}
 					</div>
 				{/if}
