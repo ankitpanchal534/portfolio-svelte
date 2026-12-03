@@ -45,6 +45,7 @@ export interface ProjectItem {
 	date?: string;
 	summary: string;
 	url: string;
+	repoUrl?: string;
 	linkLabel?: string;
 	tags: string[];
 	featured: boolean;
@@ -108,28 +109,33 @@ const CERTIFICATION_OVERRIDES: Record<string, { rank: number; description: strin
 		description:
 			'First-principles certification covering end-to-end AI agent construction using LangChain, OpenAI Agents SDK, and real MCP servers.\nCovers production deployment patterns with OCI Enterprise AI Agents and Agentic AI in Oracle AI Database.'
 	},
-	'Oracle Fusion AI Agent Studio Certified Foundations Associate - Rel 26-2': {
+	'Microsoft Applied Skills: Develop an agent with integrated tools': {
 		rank: 3,
+		description:
+			'Scenario-based Microsoft interactive lab credential validating hands-on ability to create and configure AI agents using the Microsoft Foundry SDK.\nCovers integrating built-in agent toolsets and developing custom tools for task-executing agent workflows.'
+	},
+	'Oracle Fusion AI Agent Studio Certified Foundations Associate - Rel 26-2': {
+		rank: 4,
 		description:
 			'Validates understanding of AI Agents, Workflow Agents, and Agentic Applications in Oracle AI Agent Studio (Rel 26-2).\nCovers pro-code vs. no-code agent design, prebuilt templates, security, governance, and human-in-the-loop controls.'
 	},
 	'Oracle Fusion AI Agent Studio Certified Foundations Associate - Rel 1': {
-		rank: 4,
+		rank: 5,
 		description:
 			'Focuses on configuring, customizing, testing, and monitoring out-of-the-box AI agents inside Oracle Fusion AI Agent Studio.\nDemonstrates applied knowledge of agent security, authentication, personalization, and deployment workflows.'
 	},
 	'Academy Accreditation - Generative AI Fundamentals': {
-		rank: 5,
+		rank: 6,
 		description:
 			'Verified Databricks Academy accreditation validating core Generative AI concepts, LLM capabilities, and enterprise applications.\nDemonstrates foundational fluency across modern GenAI tooling, evaluation criteria, and responsible usage.'
 	},
 	'AI Agents Fundamentals': {
-		rank: 6,
+		rank: 7,
 		description:
 			'Earned through the Hugging Face AI Agents course covering core agent architectures, tool calling, and reasoning loops.\nValidates hands-on understanding of building autonomous, tool-augmented LLM workflows.'
 	},
 	'Industry Proficiency Foundation: Energy, Resources & Industrials': {
-		rank: 7,
+		rank: 8,
 		description:
 			'Recognizes 1,000+ hours of sector experience and 20+ hours of learning across Energy, Resources & Industrials.\nCovers industry business metrics, capital structures, competitive positioning, and enterprise technology trends.'
 	}
@@ -360,8 +366,9 @@ export const OPEN_SOURCE_PROJECTS: ProjectItem[] = [
 		category: 'Creator & Maintainer',
 		summary:
 			'Open-source React utility library providing 55+ reusable TypeScript hooks for state persistence, browser APIs, local storage, and frontend productivity, backed by Docusaurus documentation and interactive examples.',
-		url: 'https://github.com/reactuals/reactuals',
-		linkLabel: 'View Reactuals on GitHub',
+		url: 'https://reactuals.vercel.app/',
+		repoUrl: 'https://github.com/reactuals/reactuals',
+		linkLabel: 'Visit Reactuals Docs',
 		tags: ['TypeScript', 'React Hooks', 'Open Source', 'Docusaurus'],
 		featured: true
 	}
@@ -448,6 +455,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
 		items: [
 			'Claude Ecosystem & API',
 			'Claude Projects',
+			'Microsoft Foundry SDK',
 			'Model Context Protocol (MCP)',
 			'LangChain',
 			'OpenAI Agents SDK',

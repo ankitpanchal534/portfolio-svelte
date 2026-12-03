@@ -58,6 +58,7 @@ export const GET: RequestHandler = () => {
 			`### ${project.title}`,
 			`Category: ${project.category}${project.date ? ` | Date: ${project.date}` : ''}`,
 			`URL: ${project.url}`,
+			...(project.repoUrl ? [`Repository: ${project.repoUrl}`] : []),
 			project.summary,
 			`Tags: ${project.tags.join(', ')}`,
 			''

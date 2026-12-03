@@ -44,16 +44,30 @@
 							</div>
 						</div>
 
-						<a
-							href={project.url}
-							target="_blank"
-							rel="noopener noreferrer"
-							class="shrink-0 inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-900 hover:border-teal-300 hover:text-teal-800 transition-colors"
-						>
-							<Github class="w-3.5 h-3.5" aria-hidden="true" />
-							<span class="hidden sm:inline">GitHub</span>
-							<ArrowUpRight class="w-3 h-3" aria-hidden="true" />
-						</a>
+						<div class="shrink-0 flex items-center gap-1.5">
+							<a
+								href={project.url}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white hover:bg-slate-800 transition-colors"
+							>
+								<span>Live</span>
+								<ArrowUpRight class="w-3 h-3" aria-hidden="true" />
+							</a>
+
+							{#if project.repoUrl}
+								<a
+									href={project.repoUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-900 hover:border-teal-300 hover:text-teal-800 transition-colors"
+								>
+									<Github class="w-3.5 h-3.5" aria-hidden="true" />
+									<span class="hidden sm:inline">GitHub</span>
+									<ArrowUpRight class="w-3 h-3" aria-hidden="true" />
+								</a>
+							{/if}
+						</div>
 					</div>
 				</article>
 			{/each}

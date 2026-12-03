@@ -87,6 +87,7 @@ export function buildStructuredData(): Record<string, unknown> {
 				name: project.title,
 				description: project.summary,
 				url: project.url,
+				...(project.repoUrl ? { codeRepository: project.repoUrl } : {}),
 				keywords: project.tags.join(', '),
 				author: { '@id': `${SITE_URL}/#person` }
 			}

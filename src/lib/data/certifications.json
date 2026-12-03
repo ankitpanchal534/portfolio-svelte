@@ -22,6 +22,24 @@
     ]
   },
   {
+    "name": "Microsoft Applied Skills: Develop an agent with integrated tools",
+    "issuer": "Microsoft",
+    "issueDate": "2026-12-04",
+    "credentialId": "56E99677F8A0BDEC",
+    "credentialUrl": "https://learn.microsoft.com/en-gb/users/ankitkumar-1877/credentials/56e99677f8a0bdec",
+    "status": "earned",
+    "badgeAsset": "/certifications/microsoft-applied-skills-agent-tools.jpg",
+    "description": "Scenario-based Microsoft interactive lab credential validating hands-on ability to create and configure AI agents using the Microsoft Foundry SDK.\nCovers integrating built-in agent toolsets and developing custom tools for task-executing agent workflows.",
+    "skills": [
+      "Microsoft Foundry SDK",
+      "AI Agents",
+      "Custom Tool Development",
+      "Built-in Agent Toolset",
+      "Tool Integration",
+      "Generative AI"
+    ]
+  },
+  {
     "name": "Industry Proficiency Foundation: Energy, Resources & Industrials",
     "issuer": "Deloitte Certified US",
     "issueDate": "2026-01-21",

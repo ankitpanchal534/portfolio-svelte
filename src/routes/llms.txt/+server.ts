@@ -45,7 +45,10 @@ export const GET: RequestHandler = () => {
 		),
 		'',
 		'## Open-Source Project',
-		...OPEN_SOURCE_PROJECTS.map((project) => `- **${project.title}** (${project.url}): ${project.summary}`),
+		...OPEN_SOURCE_PROJECTS.map(
+			(project) =>
+				`- **${project.title}** (${project.url}${project.repoUrl ? ` | Repo: ${project.repoUrl}` : ''}): ${project.summary}`
+		),
 		'',
 		'## Personal Projects',
 		...PERSONAL_PROJECTS.map((project) => `- **${project.title}** (${project.url}): ${project.summary}`),

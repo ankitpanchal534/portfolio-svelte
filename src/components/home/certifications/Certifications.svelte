@@ -172,11 +172,14 @@
 		<!-- Remaining Certifications (2-Column Grid with Larger Badges) -->
 		{#if standardCerts.length > 0}
 			<div class="grid gap-3 sm:grid-cols-2 items-start">
-				{#each standardCerts as cert}
+				{#each standardCerts as cert, idx}
 					{@const key = cert.credentialId ?? `${cert.issuer}-${cert.name}`}
 					{@const isOpen = Boolean(openDetails[key])}
+					{@const isTrailingOdd = standardCerts.length % 2 === 1 && idx === standardCerts.length - 1}
 					<article
-						class="group rounded-2xl border border-slate-200/90 bg-white p-3.5 transition-all hover:border-teal-300 hover:shadow-xs"
+						class="group rounded-2xl border border-slate-200/90 bg-white p-3.5 transition-all hover:border-teal-300 hover:shadow-xs {isTrailingOdd
+							? 'sm:col-span-2'
+							: ''}"
 					>
 						<div class="flex items-center gap-3.5 min-h-[5.25rem]">
 							{#if cert.badgeAsset}
